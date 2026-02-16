@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="no">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Flagg-quiz</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- HOME -->
+  <section id="homeScreen" class="card">
+    <h1>Flagg-quiz</h1>
+    <p>Velg kontinent. Skriv landet som passer til flagget. <strong>Start</strong> fortsetter der du slapp.</p>
+
+    <div id="continentGrid" class="grid"></div>
+
+    <div class="infoBox">
+      <div class="mini muted">Fremdrift og toppscore lagres lokalt på hver enhet.</div>
+    </div>
+  </section>
+
+  <!-- GAME -->
+  <section id="gameScreen" class="card" hidden>
+    <div class="topBar">
+      <div class="mini muted" id="progressText">0/0</div>
+      <div class="mini"><strong id="correctText">Godkjent: 0</strong></div>
+    </div>
+
+    <div class="modeRow">
+      <span class="badge" id="modeBadge">Runde</span>
+      <span class="mini muted" id="skippedInfo">Hoppet over: 0</span>
+    </div>
+
+    <div class="mini muted" id="contextLine"></div>
+
+    <div class="flagWrap">
+      <img id="flagImg" alt="Flagg" />
+    </div>
+
+    <div class="inputRow">
+      <input id="answerInput" type="text" autocomplete="off" placeholder="Skriv land og trykk Enter…" />
+    </div>
+
+    <div id="feedback" class="feedback" aria-live="polite"></div>
+
+    <div class="btnRow">
+      <button id="backBtn" class="secondary" type="button">Tilbake</button>
+      <button id="passBtn" class="secondary" type="button">Pass</button>
+      <button id="goSkippedBtn" class="secondary" type="button" hidden>Hoppet over</button>
+      <button id="exitRoundBtn" type="button">Avslutt runde</button>
+      <button id="finishBtn" type="button" hidden>Fullfør</button>
+    </div>
+
+    <div class="divider"></div>
+
+    <div class="btnRow">
+      <button id="resetBtnGame" class="danger" type="button">Nullstill alt</button>
+      <button id="backHomeBtn" class="secondary" type="button">Til forsiden</button>
+    </div>
+  </section>
+
+  <!-- RESULT -->
+  <section id="resultScreen" class="card" hidden>
+    <h2 id="resultTitle">Resultat</h2>
+    <p id="scoreLine" class="scoreLine"></p>
+    <div id="remainLine" class="mini muted"></div>
+
+    <div class="infoBox">
+      <strong>Topp 10</strong>
+      <div id="topScores" class="topScores"></div>
+      <div class="mini muted" id="topScope"></div>
+    </div>
+
+    <div class="btnRow" style="margin-top:12px;">
+      <button id="showAnswerKeyBtn" class="secondary" type="button">Vis fasit (alfabetisk)</button>
+    </div>
+
+    <div id="answerKey" class="answerKey" hidden></div>
+
+    <div class="btnRow" style="margin-top:12px;">
+      <button id="continueBtn" type="button">Fortsett</button>
+      <button id="backToHomeBtn" class="secondary" type="button">Til forsiden</button>
+    </div>
+  </section>
+
+  <script src="app.js?v=1"></script>
+</body>
+</html>
